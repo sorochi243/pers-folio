@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sochi Ihekwaba | Portfolio</title>
+  <style>
+    /* === RESET === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #0a0a0a;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* === BACKGROUND CANVAS === */
+    #bgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      background: #0a0a0a;
+    }
+
+    /* === NAVBAR === */
+    nav {
+      width: 100%;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: rgba(10,10,10,0.75);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    nav h1 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff;
+      animation: glowPulse 2s infinite alternate;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      padding: 8px 15px;
+      border-radius: 20px;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    nav ul li a:hover {
+      background: #00ffff;
+      color: #0a0a0a;
+      box-shadow: 0 0 10px #00ffff;
+    }
+
+    /* === HERO === */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: #fff;
+      text-shadow: 0 0 15px #00ffff, 0 0 30px #8a2be2;
+      animation: bounceIn 2s ease forwards, floating 3s ease-in-out infinite;
+      opacity: 0;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      color: #aaa;
+      margin-bottom: 25px;
+      animation: fadeInUp 2.5s ease forwards;
+      opacity: 0;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      margin: 10px;
+      border-radius: 30px;
+      font-weight: 600;
+      border: 2px solid #00ffff;
+      color: #00ffff;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #00ffff;
+      color: #0a0a0a;
+      box-shadow: 0 0 20px #00ffff, 0 0 40px #8a2be2;
+      transform: scale(1.05);
+    }
+
+    /* === SECTIONS === */
+    section {
+      padding: 100px 20px;
+      max-width: 1000px;
+      margin: auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    section h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #00ffff;
+      text-shadow: 0 0 10px #8a2be2;
+    }
+
+    section p {
+      text-align: center;
+      font-size: 1.1rem;
+      color: #bbb;
+    }
+
+    /* === PROJECTS === */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: #1a1a1a;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      transition: 0.3s;
+      border: 1px solid #333;
+    }
+
+    .card:hover {
+      border-color: #00ffff;
+      box-shadow: 0 0 15px #00ffff;
+      transform: translateY(-5px);
+    }
+
+    .card h4 {
+      margin-bottom: 10px;
+      color: #00ffff;
+    }
+
+    /* === CONTACT === */
+    .contact form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    .contact input, .contact textarea {
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      background: #1a1a1a;
+      color: #fff;
+    }
+
+    .contact button {
+      padding: 12px;
+      border-radius: 30px;
+      border: none;
+      background: #00ffff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact button:hover {
+      background: #8a2be2;
+      box-shadow: 0 0 15px #00ffff;
+    }
+
+    /* === FOOTER === */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #111;
+      color: #888;
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* === ANIMATIONS === */
+    @keyframes glowPulse {
+      from { text-shadow: 0 0 5px #00ffff, 0 0 10px #8a2be2; }
+      to { text-shadow: 0 0 20px #00ffff, 0 0 40px #8a2be2; }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.8) translateY(50px); opacity: 0; }
+      50% { transform: scale(1.1) translateY(-10px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      0% { transform: translateY(30px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes floating {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- === BACKGROUND CANVAS === -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- === NAV === -->
+  <nav>
+    <h1>Sochi Ihekwaba</h1>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- === HERO === -->
+  <section class="hero" id="hero">
+    <h2 id="heroTitle">Hi, I'm Sochi Ihekwaba ✨</h2>
+    <p id="heroSub">A Gen Z developer blending creativity with professionalism ⚡</p>
+    <a href="#about" class="btn">🚀 Learn More</a>
+    <a href="https://github.com/sorochi243/sochi-cv/blob/cc83e3a4cf101dbfb5408f3d1fe3a7fa1cc5d613/Sochi_CV_Template.docx" download class="btn">📄 Download CV</a>
+  </section>
+
+  <!-- === ABOUT === -->
+  <section id="about">
+    <h3>About Me</h3>
+    <p>
+            I’m a Third-year Computer Science student passionate about web development, software engineering,
+      and creating interactive digital experiences.   
+      I enjoy coding with a creative edge while staying sharp and professional.
+    </p>
+  </section>
+
+  <!-- === PROJECTS === -->
+  <section id="projects">
+    <h3>My Projects</h3>
+    <div class="projects">
+      <div class="card">
+        <h4>🌐 Portfolio</h4>
+        <p>A sleek, professional portfolio showcasing my skills and creativity.</p>
+      </div>
+      <div class="card">
+        <h4>📱 Blog UI</h4>
+        <p>Colorful and responsive blog interface with modern design.</p>
+      </div>
+      <div class="card">
+        <h4>⚡ Tech Store</h4>
+        <p>An interactive e-commerce prototype with redeemable rewards.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- === CONTACT === -->
+  <section id="contact" class="contact">
+    <h3>Contact Me</h3>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message ✉️</button>
+    </form>
+  </section>
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact-info">
+      <p>Email: sochiihekwaba09@gmail.com</p>
+      <p>Phone: +234 803 808 2439</p>
+      <p>Snapchat: @jack_richi25</p>
+      <p> Linkdeln:http://www.linkedin.com/in/sochi-ihekwaba25 </p>
+    </div>
+  </section>
+
+
+  <!-- === FOOTER === -->
+  <footer>
+    <p>© 2025 Sochi Ihekwaba | Built with ⚡ passion & code</p>
+  </footer>
+
+  <!-- === JS === -->
+  <script>
+    // Smooth scroll highlight nav
+    const navLinks = document.querySelectorAll("nav ul li a");
+    navLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.forEach(l => l.classList.remove("active"));
+        link.classList.add("active");
+      });
+    });
+
+    // Fake form submit
+    const form = document.querySelector("form");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Thanks for reaching out! I’ll get back to you soon ⚡");
+      form.reset();
+    });
+
+    // === PARTICLE BACKGROUND ===
+    const canvas = document.getElementById("bgCanvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+    const colors = ["#00ffff", "#8a2be2", "#ff1493", "#1e90ff"];
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.radius = Math.random() * 2 + 1;
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+        this.speedX = (Math.random() - 0.5) * 0.7;
+        this.speedY = (Math.random() - 0.5) * 0.7;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+
+        this.draw();
+      }
+    }
+
+    function initParticles() {
+      particles = [];
+      for (let i = 0; i < 100; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => p.update());
+      requestAnimationFrame(animateParticles);
+    }
+
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initParticles();
+    });
+
+    initParticles();
+    animateParticles();
+  </script>
+</body>
+</html>
